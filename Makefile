@@ -1,5 +1,6 @@
+# lint's commands are always printed, so its output says what ran (test-progress names each step by it)
 ifndef VERBOSE
-.SILENT:
+.SILENT: test format
 endif
 
 test:
@@ -11,7 +12,7 @@ luacheck:
 	luacheck lua/
 
 stylua:
-	stylua --check lua/
+	stylua --check lua/ && echo 'stylua: every file formatted'
 
 lint: luacheck stylua
 
